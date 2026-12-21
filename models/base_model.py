@@ -4,6 +4,7 @@
 
 import uuid
 from datetime import datetime
+from models import storage
 
 
 class BaseModel:
@@ -25,6 +26,8 @@ class BaseModel:
             self.created_at = datetime.now()
             self.updated_at = datetime.now()
 
+        storage.new(self)
+
     def __str__(self):
         """Return the string representation of the instance."""
         return "[{}] ({}) {}".format(
@@ -32,8 +35,9 @@ class BaseModel:
         )
 
     def save(self):
-        """Update the updated_at attribute."""
+        """Update updated_at and save the object."""
         self.updated_at = datetime.now()
+        storage.save()
 
     def to_dict(self):
         """Return the dictionary representation of the instance."""
