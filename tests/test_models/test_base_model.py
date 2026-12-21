@@ -53,6 +53,29 @@ class TestBaseModel(unittest.TestCase):
         self.assertEqual(new_obj.id, obj.id)
         self.assertEqual(new_obj.__class__.__name__, "BaseModel")
 
+    def test_recreate_instance(self):
+        """Test recreating an instance from a dictionary."""
+        original = BaseModel()
+        original.name = "My_First_Model"
+        original.my_number = 89
+
+        obj_dict = original.to_dict()
+        new_obj = BaseModel(**obj_dict)
+
+        self.assertEqual(original.id, new_obj.id)
+        self.assertEqual(original.name, new_obj.name)
+        self.assertEqual(original.my_number, new_obj.my_number)
+        self.assertEqual(original.created_at, new_obj.created_at)
+        self.assertEqual(original.updated_at, new_obj.updated_at)
+        self.assertIsNot(original, new_obj)
+
+    def test_class_attribute_not_created(self):
+        """Test that __class__ is not added as an attribute."""
+        original = BaseModel()
+        new_obj = BaseModel(**original.to_dict())
+
+        self.assertNotIn("__class__", new_obj.__dict__)
+
 
 if __name__ == "__main__":
     unittest.main()
